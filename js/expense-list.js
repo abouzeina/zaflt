@@ -37,8 +37,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     function listenToExpenses() {
-        db.collection('expenses')
-            .where('userId', '==', currentUser.uid)
+        db.collection('users').doc(currentUser.uid).collection('expenses')
             .onSnapshot(snapshot => {
                 expenses = [];
                 snapshot.forEach(doc => {
@@ -152,14 +151,14 @@ document.addEventListener('DOMContentLoaded', () => {
 
     document.getElementById('btnConfirmDelete')?.addEventListener('click', async () => {
         try {
-            await db.collection('expenses').doc(itemToDeleteId).delete();
+            await db.collection('users').doc(currentUser.uid).collection('expenses').doc(itemToDeleteId).delete();
             deleteModal.classList.remove('active');
         } catch (e) { alert(e.message); }
     });
 
     document.getElementById('btnConfirmEdit')?.addEventListener('click', async () => {
         try {
-            await db.collection('expenses').doc(itemToEditId).update({ amount: parseFloat(editAmountInput.value) });
+            await db.collection('users').doc(currentUser.uid).collection('expenses').doc(itemToEditId).update({ amount: parseFloat(editAmountInput.value) });
             editModal.classList.remove('active');
         } catch (e) { alert(e.message); }
     });

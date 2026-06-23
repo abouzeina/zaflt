@@ -68,7 +68,7 @@ exports.analyzeMonthlySpending = (0, https_1.onCall)(async (request) => {
     // 3. Get or generate monthly report
     let reportData = null;
     const reportDoc = await reportRef.get();
-    if (reportDoc.exists) {
+    if (reportDoc.exists && !force) {
         reportData = reportDoc.data();
     }
     else {

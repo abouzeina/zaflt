@@ -142,10 +142,15 @@
 
 
         <!-- Financial Tip Banner -->
-        <div class="financial-tip-banner">
+        <div class="financial-tip-banner" style="align-items: center;">
             <div class="tip-icon"><i data-lucide="lightbulb"></i></div>
-            <div class="tip-content">
-                <h4 id="tipTitle">Smart Financial Tip</h4>
+            <div class="tip-content" style="flex-grow: 1;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                    <h4 id="tipTitle" style="margin: 0;">Smart Financial Tip</h4>
+                    <button id="btnAnalyzeAI" class="btn-apply" style="padding: 6px 14px; font-size: 12px; display: flex; align-items: center; gap: 6px; background-color: #ffffff; color: var(--primary); font-weight: 600;">
+                        <i data-lucide="zap" style="width: 14px; height: 14px;"></i> Generate AI Analysis
+                    </button>
+                </div>
                 <p id="tipDescription">Analyzing your data for personalized tips...</p>
             </div>
         </div>

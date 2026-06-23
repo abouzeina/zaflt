@@ -110,8 +110,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function listenToExpenses() {
-        db.collection('expenses')
-            .where('userId', '==', currentUser.uid)
+        db.collection('users').doc(currentUser.uid).collection('expenses')
             .onSnapshot(snapshot => {
                 let currentMonthSpending = 0;
                 let lastMonthSpending = 0;
@@ -290,7 +289,8 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!dateStr) return alert("Please select a date");
 
         try {
-            await db.collection('expenses').add({
+            await db.collection('users').doc(currentUser.uid).collection('expenses').add({
+                uid: currentUser.uid,
                 userId: currentUser.uid,
                 amount: amount,
                 category: category,
@@ -306,7 +306,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     document.getElementById('btnConfirmDelete')?.addEventListener('click', async () => {
         try {
-            await db.collection('expenses').doc(currentRowIdToDelete).delete();
+            await db.collection('users').doc(currentUser.uid).collection('expenses').doc(currentRowIdToDelete).delete();
             deleteModal.classList.remove('active');
         } catch (e) { alert(e.message); }
     });
@@ -314,7 +314,7 @@ document.addEventListener('DOMContentLoaded', () => {
     document.getElementById('btnConfirmEdit')?.addEventListener('click', async () => {
         const newAmt = parseFloat(editAmountInput.value);
         try {
-            await db.collection('expenses').doc(currentRowIdToEdit).update({ amount: newAmt });
+            await db.collection('users').doc(currentUser.uid).collection('expenses').doc(currentRowIdToEdit).update({ amount: newAmt });
             editModal.classList.remove('active');
         } catch (e) { alert(e.message); }
     });

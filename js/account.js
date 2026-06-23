@@ -67,8 +67,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     /* ── Calculate Total Spending ── */
     function calculateSpending() {
-        db.collection('expenses')
-            .where('userId', '==', currentUser.uid)
+        db.collection('users').doc(currentUser.uid).collection('expenses')
             .onSnapshot(snapshot => {
                 const now = new Date();
                 const currentMonthStr = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;

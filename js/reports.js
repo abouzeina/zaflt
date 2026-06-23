@@ -34,8 +34,7 @@ document.addEventListener('DOMContentLoaded', () => {
         await checkExistingAnalysis();
 
         // 3. Listen to Expenses
-        db.collection('expenses')
-            .where('userId', '==', currentUser.uid)
+        db.collection('users').doc(currentUser.uid).collection('expenses')
             .onSnapshot(snapshot => {
                 let currentMonthSpending = 0;
                 let lastMonthSpending = 0;

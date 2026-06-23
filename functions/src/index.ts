@@ -41,7 +41,7 @@ export const analyzeMonthlySpending = onCall(async (request) => {
     let reportData: any = null;
     const reportDoc = await reportRef.get();
 
-    if (reportDoc.exists) {
+    if (reportDoc.exists && !force) {
         reportData = reportDoc.data();
     } else {
         // Generate aggregation on the fly

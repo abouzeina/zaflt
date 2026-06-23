@@ -169,18 +169,26 @@ Each CSS file has a single, clear responsibility:
 
 ## 🚀 Getting Started
 
-No installation or build step required. This is a pure static website.
+No installation or build step required for the frontend. For the full environment (including Cloud Functions and Firestore), use the Firebase CLI.
 
-### Option 1: Open Directly
-Simply open any HTML file in your browser:
-```
-login.html
-```
+### Option 1: Firebase Local Emulator (Recommended)
+To run the full project including the UI, Cloud Functions, and local Firestore:
+```bash
+# 1. Install functions dependencies and build
+cd functions
+npm install
+npm run build
+cd ..
 
-### Option 2: Live Server (Recommended)
+# 2. Start the Firebase Emulator Suite
+npx -y firebase-tools@latest emulators:start
+```
+Then navigate to the URL provided in the terminal (usually `http://localhost:5000`).
+
+### Option 2: Live Server (UI Only)
 If you use **VS Code**, install the [Live Server extension](https://marketplace.visualstudio.com/items?itemName=ritwickdey.LiveServer) and click **"Go Live"** on any HTML file.
 
-### Option 3: Any Static File Server
+### Option 3: Any Static File Server (UI Only)
 ```bash
 # Python
 python -m http.server 5500

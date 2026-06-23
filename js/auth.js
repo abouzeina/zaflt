@@ -6,7 +6,7 @@
 // Auth State Monitoring & Route Protection
 auth.onAuthStateChanged(async (user) => {
     const path = window.location.pathname;
-    const isAuthPage = path.includes('login.html') || path.includes('register.html') || path === '/' || path === '';
+    const isAuthPage = path.includes('login') || path.includes('register') || path === '/' || path === '';
 
     if (user) {
         console.log("Auth State: Logged In", user.email);
@@ -28,12 +28,12 @@ auth.onAuthStateChanged(async (user) => {
         updateNavbarForUser(user);
 
         if (isAuthPage) {
-            window.location.href = 'dashboard.html';
+            window.location.href = '/dashboard';
         }
     } else {
         console.log("Auth State: Logged Out");
         if (!isAuthPage) {
-            window.location.href = 'login.html';
+            window.location.href = '/login';
         }
     }
 });
@@ -41,7 +41,7 @@ auth.onAuthStateChanged(async (user) => {
 // UI Helpers
 function updateNavbarForUser(user) {
     const navActions = document.querySelector('.nav-actions');
-    if (navActions && !window.location.pathname.includes('login.html') && !window.location.pathname.includes('register.html')) {
+    if (navActions && !window.location.pathname.includes('login') && !window.location.pathname.includes('register')) {
         const displayName = user.displayName || user.email.split('@')[0];
         navActions.innerHTML = `
             <div class="user-nav-info" style="display:flex; align-items:center; gap:12px;">
@@ -100,7 +100,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     budget: 5000 
                 });
 
-                window.location.href = 'dashboard.html';
+                window.location.href = '/dashboard';
             } catch (error) {
                 console.error("Registration error:", error);
                 alert(error.message);
@@ -126,7 +126,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 loginBtn.disabled = true;
                 loginBtn.innerText = "Logging in...";
                 await auth.signInWithEmailAndPassword(email, password);
-                window.location.href = 'dashboard.html';
+                window.location.href = '/dashboard';
             } catch (error) {
                 console.error("Login error:", error);
                 alert(error.message);
@@ -156,7 +156,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     budget: 5000
                 });
             }
-            window.location.href = 'dashboard.html';
+            window.location.href = '/dashboard';
         } catch (error) {
             console.error("Google Login error:", error);
             alert(error.message);
